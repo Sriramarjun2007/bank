@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LOANVERSE – One Platform. Every Loan.</title>
+<meta name="claude:search" content="LOANVERSE is a demo online bank loan platform. Users explore 18 loan types, compare Indian banks, calculate EMI, check eligibility, run a demo application and track it. Teal and gold fintech look with dark mode and English/Tamil. Similar to loan aggregators like BankBazaar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0B4A53;--gold:#C9A24B;--bg:#FBF8F1;--mint:#D3EEE1;--tx:#22282A;--card:#fff;--mut:#5d6a6c;--ln:#e6e0d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A1A1D;--card:#12292D;--tx:#EEF1EA;--mut:#9fb3b1;--ln:#25444a;--mint:#173c3d}}
+:root[data-theme=dark]{--bg:#0A1A1D;--card:#12292D;--tx:#EEF1EA;--mut:#9fb3b1;--ln:#25444a;--mint:#173c3d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Manrope,system-ui,sans-serif;padding-bottom:70px}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;margin:.2em 0}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+#welcome{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 80% 10%,#1a7a7a55,transparent 50%),linear-gradient(160deg,#06323a,#0B4A53 60%,#082a30);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s,transform .7s}
+#welcome.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#welcome .logo{font-size:clamp(44px,12vw,110px);letter-spacing:.04em;animation:rise 1.2s ease both}
+.logo i{font-style:normal;color:var(--gold)}
+#welcome q{font-family:Fraunces,serif;font-size:clamp(20px,4vw,32px);max-width:640px;margin:18px 0 8px;display:block;animation:rise 1.2s .3s both;quotes:none}
+#welcome p{color:#cfe6dd;animation:rise 1.2s .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.btn{background:var(--gold);color:#1b1b12;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.big{padding:16px 34px;font-size:18px;margin-top:20px;animation:rise 1.2s .8s both}
+.btn.alt{background:transparent;border:1.5px solid var(--teal);color:var(--tx)}
+:root[data-theme=dark] .btn.alt{border-color:var(--gold)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--teal);color:#fff;display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header .logo{font-size:24px;cursor:pointer}
+header input{flex:1;min-width:140px;border-radius:10px;border:0;padding:10px 14px;background:#ffffff22;color:#fff}
+header input::placeholder{color:#cfe6dd}
+.ib{background:#ffffff1f;border:0;border-radius:10px;color:#fff;min-width:40px;height:40px;cursor:pointer}
+nav.top{display:flex;gap:4px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--ln);padding:0 12px}
+nav.top a{padding:12px 12px;text-decoration:none;white-space:nowrap;font-weight:600;color:var(--mut)}
+nav.top a.on{color:var(--tx);border-bottom:3px solid var(--gold)}
+nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--teal);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bot a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:10px 0;font-size:12px}
+@media(min-width:800px){nav.bot{display:none}body{padding-bottom:0}}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--teal),#126c6f);color:#fff;border-radius:20px;padding:34px 26px;margin-bottom:22px;border-bottom:5px solid var(--gold)}
+.hero h1{font-size:clamp(28px,5vw,46px)}.hero p{max-width:620px;color:#d6ece4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;box-shadow:0 2px 10px #0b4a5314}
+.card.l{cursor:pointer}.card.l:hover{border-color:var(--gold)}
+.ic{font-size:30px;background:var(--mint);width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px}
+.tag{display:inline-block;background:var(--mint);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.note{background:#c9a24b22;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:12px 0}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--ln);border-radius:10px;background:var(--card)}
+input[type=range]{padding:0}input[type=checkbox]{width:auto}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.big{font-family:Fraunces,serif;font-size:34px;color:var(--teal)}:root[data-theme=dark] .big{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left}
+.sc{overflow-x:auto}
+.prog{display:flex;gap:4px;margin:14px 0}.prog div{flex:1;text-align:center;font-size:12px;padding:8px 2px;border-radius:8px;background:var(--mint);color:var(--mut)}.prog .d{background:var(--teal);color:#fff}
+#chatb{position:fixed;right:16px;bottom:80px;z-index:30;width:56px;height:56px;border-radius:50%;font-size:24px;border:0;background:var(--gold);cursor:pointer;box-shadow:0 4px 14px #0004}
+#chat{position:fixed;right:16px;bottom:146px;z-index:30;width:min(340px,calc(100vw - 32px));height:380px;background:var(--card);border:1px solid var(--ln);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px #0005}
+#chat.on{display:flex}#chat h4{margin:0;padding:12px;background:var(--teal);color:#fff}
+#msgs{flex:1;overflow:auto;padding:10px}.m{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--mint);max-width:85%;font-size:14px}.m.u{background:var(--teal);color:#fff;margin-left:auto}
+footer{background:var(--teal);color:#cfe6dd;padding:26px 16px 90px;font-size:14px}footer div{max-width:1100px;margin:auto}footer a{margin-right:12px;cursor:pointer}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;display:none}
+</style></head><body>
+<div id="welcome"><div class="logo">LOAN<i>VERSE</i></div>
+<q>Your Financial Goals Deserve a Smarter Beginning.</q><p>Explore Loans. Compare Banks. Plan Your Future.</p>
+<button class="btn big" onclick="enter()">EXPLORE LOANS →</button></div>
+<header><span class="logo" onclick="go('home')">LOAN<i>VERSE</i></span><input id="q" placeholder="🔍 Search loans or banks" oninput="search(this.value)">
+<button class="ib" onclick="go('dash')" title="Profile">👤</button><button class="ib" onclick="go('dash')" title="Notifications">🔔</button><button class="ib" onclick="tl()" title="Language">EN/த</button><button class="ib" onclick="tt()" title="Theme">◐</button></header>
+<nav class="top" id="nav"></nav>
+<main id="app"></main>
+<footer><div><b class="logo">LOANVERSE</b> – One Platform. Every Loan. Smarter Decisions.<br>
+<a onclick="go('loans')">Loans</a><a onclick="go('banks')">Banks</a><a onclick="go('emi')">EMI Calculator</a><a onclick="go('elig')">Eligibility</a><a onclick="go('docs')">Documents</a><a onclick="go('track')">Track</a><a onclick="go('admin')">Admin</a><br>
+Contact: support@loanverse.demo · Privacy: no sensitive data is collected; demo data stays in your browser · Terms: for learning only.<br>
+<b>Disclaimer:</b> All rates, fees and eligibility are SAMPLE figures, not official bank offers. © 2026 LOANVERSE college mini-project.</div></footer>
+<button id="chatb" onclick="chat.classList.toggle('on')" aria-label="Support">💬</button>
+<div id="chat"><h4>Demo Assistant <small>(automated, not live bank support)</small></h4><div id="msgs"></div>
+<div style="display:flex;gap:6px;padding:8px"><input id="ci" placeholder="Ask about EMI, documents…" onkeydown="if(event.key=='Enter')say()"><button class="btn" onclick="say()">Send</button></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const S={get(k,d){try{return JSON.parse(localStorage.getItem('lv_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('lv_'+k,JSON.stringify(v))}catch(e){}}};
+let lang=S.get('lang','en'),theme=S.get('theme',null);
+const TA={home:'முகப்பு',loans:'கடன்கள்',banks:'வங்கிகள்',emi:'EMI',elig:'தகுதி',apply:'விண்ணப்பம்',track:'நிலை',docs:'ஆவணங்கள்',dash:'என் கணக்கு',
+'Find the Right Loan for Every Need.':'ஒவ்வொரு தேவைக்கும் சரியான கடனைக் கண்டறியுங்கள்.','Explore multiple loan options, compare banks, understand eligibility, and make informed financial decisions with LOANVERSE.':'பல கடன் வகைகளை ஆராய்ந்து, வங்கிகளை ஒப்பிட்டு, தகுதியை அறிந்து, சிறந்த நிதி முடிவுகளை எடுங்கள்.'};
+const t=k=>lang=='ta'&&TA[k]||k;
+// data: id,name,icon,min,max,rLow,rHigh,maxYears,tamil,docs
+const L=[['home','Home Loan','🏠',5e5,1e8,8.4,9.8,30,'வீட்டுக் கடன்','prop'],['personal','Personal Loan','💳',5e4,2e6,10.5,16,7,'தனிநபர் கடன்',''],['education','Education Loan','🎓',5e4,5e6,8.5,11.5,15,'கல்விக் கடன்','edu'],['student','Student Loan','📚',2e4,1e6,9,12,10,'மாணவர் கடன்','edu'],['vehicle','Vehicle Loan','🚗',1e5,5e6,8.7,11,7,'வாகனக் கடன்',''],['twowheeler','Two-Wheeler Loan','🛵',3e4,3e5,9.5,14,5,'இருசக்கர வாகனக் கடன்',''],['business','Business Loan','💼',1e5,5e7,10,16,10,'வணிகக் கடன்','biz'],['msme','MSME Loan','🏭',1e5,5e7,8.8,13,10,'MSME கடன்','biz'],['agri','Agriculture Loan','🌾',3e4,3e6,7,9.5,7,'விவசாயக் கடன்','prop'],['gold','Gold Loan','🪙',2e4,2e6,8.5,12,3,'தங்க நகைக் கடன்',''],['medical','Medical Loan','🏥',3e4,2e6,11,17,5,'மருத்துவக் கடன்',''],['marriage','Marriage Loan','💍',5e4,2e6,10.5,16,6,'திருமணக் கடன்',''],['travel','Travel Loan','✈️',2e4,1e6,11,18,4,'பயணக் கடன்',''],['lap','Loan Against Property','🏢',5e5,5e7,9,12,15,'சொத்து அடமானக் கடன்','prop'],['mortgage','Mortgage Loan','🔑',5e5,5e7,9,12.5,20,'அடமானக் கடன்','prop'],['reno','Home Renovation Loan','🔨',5e4,5e6,9,13,10,'வீடு புதுப்பிப்புக் கடன்','prop'],['wc','Working Capital Loan','🔄',1e5,5e7,9.5,15,3,'நடைமுறை மூலதனக் கடன்','biz'],['prof','Professional Loan','🩺',1e5,5e6,10,14,7,'தொழில்முறைக் கடன்','biz']].map(a=>({id:a[0],name:a[1],ic:a[2],min:a[3],max:a[4],lo:a[5],hi:a[6],yrs:a[7],ta:a[8],dk:a[9]}));
+const B=[['SBI','State Bank of India',-.3,'0.35%'],['HDFC','HDFC Bank',.4,'0.50%'],['ICICI','ICICI Bank',.35,'0.50%'],['CANARA','Canara Bank',-.2,'0.25%'],['INDIAN','Indian Bank',-.2,'0.25%'],['BOB','Bank of Baroda',-.15,'0.25%'],['PNB','Punjab National Bank',-.1,'0.35%'],['UNION','Union Bank of India',-.1,'0.30%'],['AXIS','Axis Bank',.5,'1.00%'],['BOI','Bank of India',-.05,'0.30%']].map(a=>({id:a[0],name:a[1],d:a[2],fee:a[3]}));
+const DOCS={base:['Identity proof (Aadhaar/PAN/Passport)','Address proof','Passport-size photographs','Income proof (salary slips / ITR)','Last 6 months bank statements'],prop:['Property sale deed & title documents','Encumbrance certificate','Approved building plan / patta'],edu:['Admission letter & fee structure','Marksheets','Co-applicant income proof'],biz:['Business registration / GST / Udyam','Last 2 years ITR & balance sheet','Business bank statements']};
+const docsFor=l=>[...DOCS.base,...(DOCS[l.dk]||[]),...(l.id=='gold'?['Gold ornaments for valuation']:[])];
+const emi=(p,r,n)=>{r/=1200;return r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n};
+const pages=['home','loans','banks','emi','elig','apply','track','docs','dash'];
+let user=S.get('user',null),apps=S.get('apps',[]),saved=S.get('saved',[]),hist=S.get('hist',[]),recent=S.get('recent',[]),cmp=S.get('cmp',[]);
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2400)}
+function enter(){$('#welcome').classList.add('out');setTimeout(()=>$('#welcome').remove(),800)}
+function tt(){theme=(document.documentElement.dataset.theme=='dark')?'light':'dark';document.documentElement.dataset.theme=theme;S.set('theme',theme)}
+function tl(){lang=lang=='en'?'ta':'en';S.set('lang',lang);route()}
+if(theme)document.documentElement.dataset.theme=theme;
+function go(p){location.hash=p}
+function ring(a,b){const T=a+b,pa=a/T*100;return `<svg viewBox="0 0 42 42" width="170" role="img" aria-label="Principal vs interest"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#C9A24B" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#0B4A53" stroke-width="6" stroke-dasharray="${pa} ${100-pa}" transform="rotate(-90 21 21)"/></svg><div><span class="tag" style="background:#0B4A53;color:#fff">Principal ${pa.toFixed(0)}%</span> <span class="tag" style="background:#C9A24B">Interest ${(100-pa).toFixed(0)}%</span></div>`}
+// pages
+const V={
+home(){const pop=L.slice(0,6);return `<div class="hero"><h1>${t('Find the Right Loan for Every Need.')}</h1><p>${t('Explore multiple loan options, compare banks, understand eligibility, and make informed financial decisions with LOANVERSE.')}</p><button class="btn" onclick="go('loans')">Browse loans</button> <button class="btn alt" style="color:#fff;border-color:#fff" onclick="go('apply')">Start demo application</button></div>
+<div class="note">Offer banner: all figures in LOANVERSE are <b>sample data</b> for a college demo, not official bank offers.</div>
+<h2>Popular loan categories</h2><div class="grid">${pop.map(card).join('')}</div>
+${recent.length?`<h2>Recently viewed</h2><div class="grid">${recent.map(i=>card(L.find(x=>x.id==i))).join('')}</div>`:''}
+<h2>Quick EMI</h2><div class="card">${emiForm('q')}</div>
+<h2>Featured bank offers (sample)</h2><div class="grid">${B.slice(0,4).map(b=>`<div class="card l" onclick="go('bank/${b.id}')"><b>${b.name}</b><br>Home loan from ~${(8.4+b.d).toFixed(2)}% p.a.<br><span class="tag">Sample rate</span></div>`).join('')}</div>
+<h2>Financial awareness</h2><div class="grid">${[['Credit score basics','A score of 750+ generally helps you get better rates. Pay dues on time and keep card usage low.'],['Fixed vs floating rates','Floating rates change with the lender benchmark; fixed rates stay constant for a period.'],['Reduce your EMI burden','Keep total EMIs under about 40% of monthly income and prepay when you can.']].map(a=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('')}</div>
+<h2>Popular questions</h2>${faq()}`},
+loans(){return `<h2>All loan categories</h2><div class="grid" id="lg">${L.map(card).join('')}</div>`},
+loan(id){const l=L.find(x=>x.id==id);if(!l)return'<p>Loan not found.</p>';recent=[id,...recent.filter(x=>x!=id)].slice(0,4);S.set('recent',recent);
+return `<div class="card"><div class="ic">${l.ic}</div><h1>${lang=='ta'?l.ta:l.name}</h1><span class="tag">Sample information – not an official bank offer</span>
+<p>${l.name} helps you finance ${l.name.toLowerCase().replace(' loan','')}-related needs through structured monthly repayments.</p>
+<div class="row"><div><h3>Key terms</h3><p>Amount: ${R(l.min)} – ${R(l.max)}<br>Sample rate: ${l.lo}% – ${l.hi}% p.a.<br>Tenure: 6 months – ${l.yrs} years<br>Processing fee: ~0.25%–1% (sample)</p>
+<h3>Eligibility</h3><p>Indian resident, age 21–65, steady income, good credit history, EMIs within ~40–50% of income.</p></div>
+<div><h3>Required documents</h3><ul>${docsFor(l).map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
+<h3>Benefits & conditions</h3><p>Flexible tenure, online tracking and prepayment options. Repayment is by reducing-balance EMI; late payment may attract penal charges; exact terms vary by bank.</p>
+<button class="btn" onclick="applyFor('${l.id}')">Apply now (demo)</button> <button class="btn alt" onclick="toggleSave('${l.id}')">${saved.includes(l.id)?'★ Saved':'☆ Save loan'}</button></div>
+<h2>EMI calculator</h2><div class="card">${emiForm('d',l.min*4>l.max?l.min:Math.min(l.max,l.min*4),(l.lo+l.hi)/2,Math.min(l.yrs,5))}</div>`},
+banks(){return `<h2>Bank comparison</h2><div class="card"><div class="row"><div><label>Loan type</label><select id="cl" onchange="drawCmp()">${L.map(l=>`<option value="${l.id}">${l.name}</option>`).join('')}</select></div>
+<div><label>Select two or more banks</label>${B.map(b=>`<label style="display:inline-block;margin-right:10px;font-weight:400"><input type=checkbox class="cb" value="${b.id}" ${cmp.includes(b.id)?'checked':''} onchange="drawCmp()"> ${b.id}</label>`).join('')}</div></div><div class="sc" id="ct"></div></div>
+<h2>Bank profiles</h2><div class="grid">${B.map(b=>`<div class="card l" onclick="go('bank/${b.id}')"><b>${b.name}</b><br>Fee ~${b.fee} (sample)</div>`).join('')}</div>`},
+bank(id){const b=B.find(x=>x.id==id);if(!b)return'<p>Bank not found.</p>';return `<div class="card"><div class="ic" style="font-weight:800;font-size:14px">${b.id}</div><h1>${b.name}</h1><span class="tag">Sample data</span>
+<p>Processing fee: ~${b.fee} · Tenure up to 30 years (home loans) · Eligibility: age 21–65, stable income, good credit score.</p>
+<div class="sc"><table><tr><th>Loan</th><th>Sample rate</th><th>Max tenure</th></tr>${L.map(l=>`<tr><td>${l.name}</td><td>${(l.lo+b.d).toFixed(2)}% – ${(l.hi+b.d).toFixed(2)}%</td><td>${l.yrs} yrs</td></tr>`).join('')}</table></div></div>`},
+emi(){return `<h2>Smart EMI calculator</h2><div class="card">${emiForm('e')}</div><h3>Loan repayment planner</h3><div class="card sc" id="plan"></div>`},
+elig(){return `<h2>Loan eligibility checker</h2><div class="card"><div class="row"><div><label>Monthly income (₹)</label><input id="ei" type="number" value="50000"><label>Existing monthly EMIs (₹)</label><input id="eo" type="number" value="5000"><label>Employment type</label><select id="et"><option>Salaried</option><option>Self-employed</option><option>Business owner</option></select><label>Age range</label><select id="ea"><option>21–30</option><option>31–45</option><option>46–60</option><option>61+</option></select></div>
+<div><label>Loan category</label><select id="ec">${L.map(l=>`<option value="${l.id}">${l.name}</option>`).join('')}</select><label>Required amount (₹)</label><input id="er" type="number" value="500000"><label>Tenure (years)</label><input id="ey" type="number" value="5" min="1" max="30"><br><br><button class="btn" onclick="elig()">Check eligibility</button></div></div><div id="eo2"></div></div>`},
+apply(){return `<h2>Demo loan application</h2><div class="card" id="aw"></div>`},
+track(){return `<h2>Track application</h2><div class="card"><label>Demo application ID</label><input id="ti" placeholder="e.g. LV-DEMO-123456"><br><br><button class="btn" onclick="trk()">Track</button><div id="to"></div></div>${apps.length?`<h3>Your recent demo IDs</h3><p>${apps.map(a=>`<a href="#" onclick="$('#ti').value='${a.id}';trk();return false">${a.id}</a>`).join(' · ')}</p>`:''}`},
+docs(){return `<h2>Document information center</h2><div class="note">Exact requirements vary by bank and loan product.</div><div class="grid">${['Identity proof|Aadhaar, PAN, Passport, Voter ID','Address proof|Utility bill, rental agreement, Aadhaar','Income proof|Salary slips, Form 16, ITR','Bank statements|Last 6–12 months','Employment proof|Offer letter, ID card','Property documents|Sale deed, EC, tax receipts','Educational documents|Marksheets, admission letter','Business documents|GST, Udyam, balance sheet'].map(x=>{x=x.split('|');return `<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`}).join('')}</div><h3>Checklist by loan</h3><div class="card"><select id="dl" onchange="dlist()">${L.map(l=>`<option value="${l.id}">${l.name}</option>`).join('')}</select><ul id="du"></ul><button class="btn" onclick="dl()">Download checklist</button></div>`},
+login(){return `<div class="card" style="max-width:440px;margin:auto"><h2>Login / Register</h2><div class="note">Demo accounts live only in your browser. Admin demo: admin@loanverse.demo / Admin@123. Never enter real banking passwords.</div>
+<label>Full name (register only)</label><input id="ln"><label>Email</label><input id="le" type="email"><label>Mobile (register only)</label><input id="lm" inputmode="numeric" maxlength="10"><label>Password</label><input id="lp" type="password"><label>Confirm password (register only)</label><input id="lc" type="password"><br><br>
+<button class="btn" onclick="auth(0)">Login</button> <button class="btn alt" onclick="auth(1)">Register</button> <a href="#" onclick="toast('Demo only: no reset email is sent.');return false">Forgot password?</a><div id="le2" style="color:#b3261e"></div></div>`},
+dash(){if(!user)return V.login();return `<h2>Hello, ${user.name}</h2><div class="grid"><div class="card"><h3>My profile</h3>${user.email}<br>${user.mobile||'—'}<br><span class="tag">${user.role}</span></div><div class="card"><h3>Saved loans</h3>${saved.map(i=>L.find(l=>l.id==i)?.name).join(', ')||'None yet'}</div><div class="card"><h3>EMI history</h3>${hist.slice(0,4).map(h=>`${R(h.p)} @ ${h.r}% → ${R(h.e)}`).join('<br>')||'No calculations yet'}</div><div class="card"><h3>Notifications</h3>${apps.length?apps.slice(0,3).map(a=>`${a.id}: ${stat(a)}`).join('<br>'):'No notifications'}</div></div>
+<h3>My applications</h3><div class="card sc"><table><tr><th>ID</th><th>Loan</th><th>Amount</th><th>Status</th></tr>${apps.map(a=>`<tr><td>${a.id}</td><td>${L.find(l=>l.id==a.l)?.name||a.l}</td><td>${R(a.amt)}</td><td>${stat(a)}</td></tr>`).join('')||'<tr><td colspan=4>No applications</td></tr>'}</table></div>
+<br><button class="btn" onclick="rpt()">Download report</button> <button class="btn alt" onclick="user=null;S.set('user',null);go('home')">Logout</button> ${user.role=='admin'?'<button class="btn alt" onclick="go(\'admin\')">Admin dashboard</button>':''}`},
+admin(){if(!user||user.role!='admin')return `<div class="card"><h2>Admin only</h2><p>Log in with the demo admin account to continue.</p><button class="btn" onclick="go('login')">Go to login</button></div>`;const us=S.get('users',[]);
+return `<h2>Admin dashboard</h2><div class="grid"><div class="card"><div class="big">${us.length}</div>Users</div><div class="card"><div class="big">${L.length}</div>Loan categories</div><div class="card"><div class="big">${apps.length}</div>Demo applications</div><div class="card"><div class="big">${B.length}</div>Banks</div></div>
+<h3>Manage loan categories</h3><div class="card"><div style="display:flex;gap:8px"><input id="an" placeholder="New loan name"><button class="btn" onclick="addL()">Add</button></div><div class="sc"><table><tr><th>Name</th><th>Sample rate %</th><th></th></tr>${L.map((l,i)=>`<tr><td>${l.ic} ${l.name}</td><td><input style="width:80px" value="${l.lo}" onchange="L[${i}].lo=+this.value;toast('Rate updated')"></td><td><button class="btn alt" onclick="L.splice(${i},1);route()">Delete</button></td></tr>`).join('')}</table></div></div>
+<h3>Application status</h3><div class="card">${[0,1,2,3,4].map(i=>`${['Submitted','Under Review','Additional Info','Decision','Completed'][i]}: <b>${apps.filter(a=>sidx(a)==i).length}</b>`).join(' · ')}</div>`}};
+function card(l){return `<div class="card l" onclick="go('loan/${l.id}')"><div class="ic">${l.ic}</div><b>${lang=='ta'?l.ta:l.name}</b><br><small>${l.lo}%–${l.hi}% (sample)</small><br><span class="tag">Up to ${l.yrs} yrs</span></div>`}
+function faq(){return [['How is EMI calculated?','EMI = P×r×(1+r)ⁿ / ((1+r)ⁿ−1), with r as the monthly rate and n the months.'],['Do these rates come from banks?','No. All rates are sample values for demonstration.'],['Is my data stored?','Only in your own browser. No sensitive financial data is collected.']].map(f=>`<details class="card"><summary><b>${f[0]}</b></summary>${f[1]}</details>`).join('')}
+function emiForm(k,p=1000000,r=9,y=10){return `<div class="row"><div><label>Loan amount: <b id="${k}pv">${R(p)}</b></label><input type=range id="${k}p" min="10000" max="100000000" step="10000" value="${p}" oninput="calc('${k}')"><label>Annual interest %: <b id="${k}rv">${r}</b></label><input type=range id="${k}r" min="1" max="30" step=".1" value="${r}" oninput="calc('${k}')"><label>Tenure: <b id="${k}yv">${y}</b> yrs</label><input type=range id="${k}y" min="1" max="30" value="${y}" oninput="calc('${k}')"><br><br><button class="btn" onclick="calc('${k}',1)">Calculate</button> <button class="btn alt" onclick="rst('${k}')">Reset</button></div><div id="${k}o"></div></div>`}
+function calc(k,save){const p=+$('#'+k+'p').value,r=+$('#'+k+'r').value,y=+$('#'+k+'y').value;$('#'+k+'pv').textContent=R(p);$('#'+k+'rv').textContent=r;$('#'+k+'yv').textContent=y;
+if(!(p>0&&r>0&&y>0)){$('#'+k+'o').innerHTML='<div class="note">Enter positive values.</div>';return}
+const n=y*12,e=emi(p,r,n),T=e*n;$('#'+k+'o').innerHTML=`<div class="big">${R(e)}</div>per month<table><tr><td>Principal</td><td>${R(p)}</td></tr><tr><td>Total interest</td><td>${R(T-p)}</td></tr><tr><td>Total repayment</td><td>${R(T)}</td></tr></table>${ring(p,T-p)}`;
+if(save){hist.unshift({p,r,e});hist=hist.slice(0,10);S.set('hist',hist)}
+if(k=='e'&&$('#plan')){let bal=p,rows='';for(let i=1;i<=y;i++){let ip=0,pp=0;for(let m=0;m<12;m++){const it=bal*r/1200,pr=e-it;ip+=it;pp+=pr;bal-=pr}rows+=`<tr><td>${i}</td><td>${R(pp)}</td><td>${R(ip)}</td><td>${R(Math.max(bal,0))}</td></tr>`}$('#plan').innerHTML=`<table><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance</th></tr>${rows}</table>`}}
+function rst(k){$('#'+k+'p').value=1000000;$('#'+k+'r').value=9;$('#'+k+'y').value=10;calc(k)}
+function drawCmp(){const id=$('#cl').value,l=L.find(x=>x.id==id);cmp=[...document.querySelectorAll('.cb:checked')].map(c=>c.value);S.set('cmp',cmp);
+if(cmp.length<2){$('#ct').innerHTML='<div class="note">Pick at least two banks to compare.</div>';return}
+$('#ct').innerHTML=`<table><tr><th>Bank</th><th>Sample rate</th><th>Max tenure</th><th>Fee</th><th>EMI on ₹10L / 5y</th></tr>${cmp.map(c=>{const b=B.find(x=>x.id==c),r=l.lo+b.d;return `<tr><td>${b.name}</td><td>${r.toFixed(2)}%</td><td>${l.yrs} yrs</td><td>${b.fee}</td><td>${R(emi(1e6,r,60))}</td></tr>`}).join('')}</table><small>Sample data only.</small>`}
+function elig(){const inc=+$('#ei').value,ob=+$('#eo').value,req=+$('#er').value,y=+$('#ey').value,l=L.find(x=>x.id==$('#ec').value);
+if(!(inc>0&&req>0&&y>0&&ob>=0)){$('#eo2').innerHTML='<div class="note">Please enter valid positive numbers.</div>';return}
+const r=(l.lo+l.hi)/2,e=emi(req,r,y*12),cap=inc*.5-ob,ok=e<=cap&&req>=l.min&&req<=l.max&&y<=l.yrs&&$('#ea').value!='61+',maxL=cap>0?cap*(Math.pow(1+r/1200,y*12)-1)/(r/1200*Math.pow(1+r/1200,y*12)):0;
+const sug=L.filter(x=>x.min<=maxL&&x.id!=l.id).slice(0,4).map(x=>x.name).join(', ')||'None at this income';
+$('#eo2').innerHTML=`<div class="note"><b>${ok?'✅ Likely eligible (indicative)':'⚠️ May not be eligible (indicative)'}</b></div><p>Estimated EMI: <b>${R(e)}</b> at ${r.toFixed(1)}% (sample). Affordable EMI (50% of income − existing EMIs): <b>${R(Math.max(cap,0))}</b>. Approx. affordable loan: <b>${R(maxL)}</b>.</p><p>${e>cap?'The EMI exceeds your affordable limit; try a longer tenure or smaller amount. ':''}${req<l.min||req>l.max?'Amount is outside this loan\'s sample range. ':''}${y>l.yrs?'Tenure exceeds the maximum. ':''}</p><p>Suggested: ${sug}</p><p>Documents: ${docsFor(l).join('; ')}</p><small>Estimates are indicative and do not guarantee bank approval.</small>`}
+function dlist(){$('#du').innerHTML=docsFor(L.find(x=>x.id==$('#dl').value)).map(d=>`<li>${d}</li>`).join('')}
+function dl(){const l=L.find(x=>x.id==$('#dl').value);dlFile(`LOANVERSE checklist – ${l.name}\n(Sample; requirements vary by bank)\n\n`+docsFor(l).map(d=>'[ ] '+d).join('\n'),'checklist.txt')}
+function dlFile(txt,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt]));a.download=name;a.click()}
+function rpt(){dlFile('LOANVERSE report (demo)\n\nApplications:\n'+apps.map(a=>`${a.id} ${a.l} ${a.amt} ${stat(a)}`).join('\n')+'\n\nSaved: '+saved.join(', '),'loanverse-report.txt')}
+function toggleSave(i){saved=saved.includes(i)?saved.filter(x=>x!=i):[...saved,i];S.set('saved',saved);toast('Saved loans updated');route()}
+// apply wizard
+let W={s:0,d:{}};
+function applyFor(i){W={s:0,d:{l:i}};go('apply')}
+function wiz(){const s=W.s,d=W.d;let h='';const bar=`<div class="prog">${['Category','Personal & work','Amount & tenure','Review'].map((x,i)=>`<div class="${i<=s?'d':''}">${x}</div>`).join('')}</div>`;
+if(s==0)h=`<label>Loan category</label><select id="w_l">${L.map(l=>`<option value="${l.id}" ${d.l==l.id?'selected':''}>${l.name}</option>`).join('')}</select>`;
+if(s==1)h=`<label>Full name</label><input id="w_n" value="${d.n||''}"><label>Email</label><input id="w_e" type="email" value="${d.e||''}"><label>Mobile</label><input id="w_m" inputmode="numeric" maxlength="10" value="${d.m||''}"><label>Employment</label><select id="w_t"><option>Salaried</option><option>Self-employed</option><option>Business owner</option></select><label>Monthly income (₹)</label><input id="w_i" type="number" value="${d.i||''}"><div class="note">Do not enter passwords, OTPs or card details.</div>`;
+if(s==2)h=`<label>Requested amount (₹)</label><input id="w_a" type="number" value="${d.a||''}"><label>Tenure (years)</label><input id="w_y" type="number" value="${d.y||5}">`;
+if(s==3){const l=L.find(x=>x.id==d.l);h=`<table><tr><td>Loan</td><td>${l.name}</td></tr><tr><td>Applicant</td><td>${d.n} · ${d.e} · ${d.m}</td></tr><tr><td>Employment</td><td>${d.t}, ${R(d.i)}/month</td></tr><tr><td>Amount / tenure</td><td>${R(d.a)} / ${d.y} yrs</td></tr><tr><td>Est. EMI</td><td>${R(emi(d.a,(l.lo+l.hi)/2,d.y*12))}</td></tr></table><h4>Document checklist</h4><ul>${docsFor(l).map(x=>`<li>${x}</li>`).join('')}</ul>`}
+$('#aw').innerHTML=bar+h+`<div id="we" style="color:#b3261e"></div><br>${s?'<button class="btn alt" onclick="wn(-1)">Back</button> ':''}<button class="btn" onclick="wn(1)">${s==3?'Submit demo application':'Next'}</button>`}
+function wn(dir){const s=W.s,d=W.d,g=i=>$('#'+i)?.value;let err='';
+if(dir>0){if(s==0)d.l=g('w_l');
+if(s==1){d.n=g('w_n').trim();d.e=g('w_e').trim();d.m=g('w_m').trim();d.t=g('w_t');d.i=+g('w_i');if(d.n.length<2)err='Enter your full name.';else if(!/^\S+@\S+\.\S+$/.test(d.e))err='Enter a valid email.';else if(!/^[6-9]\d{9}$/.test(d.m))err='Enter a 10-digit Indian mobile number.';else if(!(d.i>0))err='Enter monthly income.'}
+if(s==2){d.a=+g('w_a');d.y=+g('w_y');const l=L.find(x=>x.id==d.l);if(!(d.a>=l.min&&d.a<=l.max))err=`Amount must be ${R(l.min)}–${R(l.max)}.`;else if(!(d.y>=1&&d.y<=l.yrs))err=`Tenure must be 1–${l.yrs} years.`}
+if(err){$('#we').textContent=err;return}
+if(s==3){const id='LV-DEMO-'+Math.floor(100000+Math.random()*900000);apps.unshift({id,l:d.l,amt:d.a,yrs:d.y,name:d.n,t:Date.now()});S.set('apps',apps);
+$('#aw').innerHTML=`<h2>✅ Demo application submitted</h2><p>Your demo application ID:</p><div class="big">${id}</div><p>Save it to track progress. This is a simulation; no bank has received it.</p><button class="btn" onclick="go('track')">Track application</button>`;return}
+W.s++}else W.s--;wiz()}
+const ST=['Application Submitted','Under Review','Additional Information','Decision','Completed'];
+const sidx=a=>Math.min(4,Math.floor((Date.now()-a.t)/15000)),stat=a=>ST[sidx(a)]+' (simulated)';
+function trk(){const id=$('#ti').value.trim().toUpperCase(),a=apps.find(x=>x.id==id);if(!a){$('#to').innerHTML='<div class="note">No demo application found with that ID on this device.</div>';return}
+const i=sidx(a),l=L.find(x=>x.id==a.l);$('#to').innerHTML=`<div class="prog">${ST.map((x,j)=>`<div class="${j<=i?'d':''}">${x}</div>`).join('')}</div><p>${l?.name||a.l} · ${R(a.amt)} · ${a.yrs} yrs<br>Submitted: ${new Date(a.t).toLocaleString()}<br>Status: <b>${ST[i]}</b></p><small>Simulated status for demonstration; no real bank review. Status advances every 15 seconds.</small>`}
+function auth(reg){const g=i=>$('#'+i).value.trim(),us=S.get('users',[]);let e=g('le'),p=$('#lp').value,m='';
+if(e=='admin@loanverse.demo'&&!reg&&p=='Admin@123'){user={name:'Demo Admin',email:e,role:'admin'};S.set('user',user);return go('dash')}
+if(!/^\S+@\S+\.\S+$/.test(e))m='Enter a valid email.';
+else if(reg){if(g('ln').length<2)m='Enter your full name.';else if(!/^[6-9]\d{9}$/.test(g('lm')))m='Enter a 10-digit mobile number.';else if(p.length<8)m='Password needs 8+ characters.';else if(p!=$('#lc').value)m='Passwords do not match.';else if(us.find(u=>u.email==e))m='Email already registered.';
+if(!m){us.push({name:g('ln'),email:e,mobile:g('lm'),role:'user',pw:btoa(p)});S.set('users',us);user=us.at(-1);S.set('user',user);return go('dash')}}
+else{const u=us.find(u=>u.email==e&&u.pw==btoa(p));if(u){user=u;S.set('user',u);return go('dash')}m='Email or password is incorrect.'}
+$('#le2').textContent=m}
+function addL(){const n=$('#an').value.trim();if(!n)return toast('Enter a name');L.push({id:'x'+L.length,name:n,ic:'📄',min:5e4,max:1e6,lo:10,hi:14,yrs:5,ta:n,dk:''});route()}
+function search(v){v=v.toLowerCase().trim();if(!v)return;location.hash='loans';setTimeout(()=>{const g=$('#lg');if(g)g.innerHTML=L.filter(l=>l.name.toLowerCase().includes(v)).map(card).join('')||'<p>No loans match. Try “home” or “gold”.</p>'},30)}
+// chatbot
+const BOT=[[/emi/,'EMI = P×r×(1+r)ⁿ/((1+r)ⁿ−1). Try the EMI Calculator tab.'],[/doc/,'Common documents: ID, address and income proof, and bank statements. See the Documents tab for each loan.'],[/track|status/,'Open the Track tab and enter your demo ID (LV-DEMO-…).'],[/compare|bank/,'Use the Banks tab to compare 2 or more banks by loan type.'],[/eligib/,'The Eligibility tab gives an indicative estimate, not an approval.'],[/home|education|gold|personal|vehicle|business/,'See the Loans tab for sample rates, tenure and eligibility for that loan.'],[/hi|hello|hey/,'Hello! Ask me about loans, EMI, documents, tracking or banks.']];
+function say(){const i=$('#ci'),v=i.value.trim();if(!v)return;add(v,1);i.value='';const r=BOT.find(b=>b[0].test(v.toLowerCase()));setTimeout(()=>add(r?r[1]:'I can help with loans, EMI, eligibility, documents, tracking and bank comparison.'),300)}
+function add(t,u){const d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;$('#msgs').append(d);$('#msgs').scrollTop=1e9}
+add('Hi! I am an automated demo assistant, not live bank support. Ask about EMI, documents, tracking or banks.');
+// router
+function route(){const h=(location.hash||'#home').slice(1),[p,a]=h.split('/');const f=V[p]||V.home;
+$('#nav').innerHTML=pages.map(x=>`<a href="#${x}" class="${p==x?'on':''}">${t(x)}</a>`).join('');
+$('#app').innerHTML=f(a);scrollTo(0,0);
+if(p=='home')calc('q');if(p=='loan')calc('d');if(p=='emi')calc('e');if(p=='banks')drawCmp();if(p=='docs')dlist();if(p=='apply')wiz()}
+document.body.insertAdjacentHTML('beforeend',`<nav class="bot">${[['home','🏠'],['loans','💰'],['banks','🏦'],['emi','🧮'],['dash','👤']].map(x=>`<a href="#${x[0]}">${x[1]}<br>${x[0]}</a>`).join('')}</nav>`);
+addEventListener('hashchange',route);route();
+</script></body></html>
